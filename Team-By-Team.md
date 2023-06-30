@@ -1,4 +1,4 @@
-# Team By Team (팀바팀)
+## Team By Team (팀바팀)
 
 ## 팀소개
 유스(@suyoungj), 루루(@hafnium1923), 요술토끼(@wzrabbit), 필립(@pilyang), 성하(@sh111-coder), 엔델(@SproutMJ), 로이(@the9kim)
@@ -88,7 +88,7 @@
 <br />
 
 ---
-# 팀 그라운드 룰
+## 팀 그라운드 룰
 
 ### 수평적인 관계, 허물없는 대화 💬
 
