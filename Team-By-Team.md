@@ -1,4 +1,4 @@
-## Team By Team (팀바팀)
+# Team By Team (팀바팀)
 
 ## 팀소개
 유스(@suyoungj), 루루(@hafnium1923), 요술토끼(@wzrabbit), 필립(@pilyang), 성하(@sh111-coder), 엔델(@SproutMJ), 로이(@the9kim)
@@ -6,17 +6,17 @@
 #### 프론트
 <table>
   <tr>
-    <td align="center" width="150px">
+    <td align="center" width="180px">
       <a href="https://github.com/hafnium1923" target="_blank">
         <img src="https://avatars.githubusercontent.com/u/79538610?v=4" alt="루루 프로필" />
       </a>
     </td>
-    <td align="center" width="150px">
+    <td align="center" width="180px">
       <a href="https://github.com/wzrabbit" target="_blank">
         <img src="https://avatars.githubusercontent.com/u/87642422?v=4" alt="요술토끼 프로필" />
       </a>
     </td>
-    <td align="center" width="150px">
+    <td align="center" width="180px">
       <a href="https://github.com/suyoungj" target="_blank">
         <img src="https://avatars.githubusercontent.com/u/19235163?v=4" alt="유스 프로필" />
       </a>
@@ -38,27 +38,44 @@
        유스
       </a>
   </tr>
+<tr>
+    <td align="center">
+      <a href="https://docs.google.com/presentation/d/1dsGhcut3RqHDbpD-c1rZqUhNQuFd6a7RZrJ0IywOfeE/edit?usp=sharing" target="_blank">
+        루루 사용설명서
+      </a>
+    </td>
+     <td align="center">
+      <a href="https://docs.google.com/presentation/d/1PyUXbBHg4OMcGC2ikqIDsVyvlXBWNEIGabtXs7q6bd0/edit?usp=sharing" target="_blank">
+       요술토끼 
+사용설명서
+      </a>
+    </td> 
+     <td align="center">
+      <a href="https://docs.google.com/presentation/d/1kq297vpcasO_6Ky_QbYhvHhLmB1WGjFscIMH0_L_23A/edit?usp=sharing" target="_blank">
+       유스 사용설명서
+      </a>
+  </tr>
 </table>
 
 #### 백엔드
 <table>
   <tr>
-    <td align="center" width="150px">
+    <td align="center" width="180px">
       <a href="https://github.com/pilyang" target="_blank">
         <img src="https://avatars.githubusercontent.com/u/30036534?v=4" alt="필립 프로필" />
       </a>
     </td>
-    <td align="center" width="150px">
+    <td align="center" width="180px">
       <a href="https://github.com/the9kim" target="_blank">
         <img src="https://avatars.githubusercontent.com/u/96895686?v=4" alt="로이 프로필" />
       </a>
     </td>
-    <td align="center" width="150px">
+    <td align="center" width="180px">
       <a href="https://github.com/sh111-coder" target="_blank">
         <img src="https://avatars.githubusercontent.com/u/95729738?v=4" alt="성하 프로필" />
       </a>
     </td>
-    <td align="center" width="150px">
+    <td align="center" width="180px">
       <a href="https://github.com/SproutMJ" target="_blank">
         <img src="https://avatars.githubusercontent.com/u/86831441?v=4" alt="엔델 프로필" />
       </a>
@@ -84,11 +101,31 @@
        엔델
       </a>
   </tr>
+<tr>
+    <td align="center">
+      <a href="https://docs.google.com/presentation/d/1ocQO1UbCpaGBslRh494F6moUNWV3QxrPtbKaJY9184Y/edit?usp=sharing" target="_blank">
+        필립 사용설명서
+      </a>
+    </td>
+     <td align="center">
+      <a href="https://docs.google.com/presentation/d/12NFsKg90BxDBgUMP8CP_EfJ6MCTcGf2zGI7K7C4jqRY/edit#slide=id.g25461392ae8_0_55" target="_blank">
+       로이 사용설명서
+      </a>
+    </td> 
+     <td align="center">
+      <a href="https://docs.google.com/presentation/d/1dp9jDEbdD3JN2SlkownT8PNhsq-6IOlTA7-5F00nY1A/edit?usp=sharing" target="_blank">
+       성하 사용설명서
+      </a>
+     <td align="center">
+      <a href="https://docs.google.com/presentation/d/1VS9-uz5Eap6xbOq0BNx2aPu-cQhdOmW43NddqxnI_DE/edit?usp=sharing" target="_blank">
+       엔델 사용설명서
+      </a>
+  </tr>
 </table>
 <br />
 
 ---
-## 팀 그라운드 룰
+# 팀 그라운드 룰
 
 ### 수평적인 관계, 허물없는 대화 💬
 
