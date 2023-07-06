@@ -64,7 +64,7 @@
 - **@Transactional**
     - 클래스 레벨에는 기본 `@Transactional` 사용한다.
     - 조회 메소드에서 메소드 레벨에 `@Transactional(readOnly = true)` 사용한다.
-    - **readOnly = true 붙였는지 초기 코드리뷰 시 주의해서 보기)**
+    - **(readOnly = true 붙였는지 초기 코드리뷰 시 주의해서 보기)**
     
     ```java
     @Transactional
