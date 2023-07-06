@@ -1,0 +1,261 @@
+# 💻 프론트엔드 코드 컨벤션
+
+## 모듈
+
+- 컴포넌트의 경우 `export default`를 수행한다.
+- 이외에는 선언과 동시에 `export` 한다.
+
+```tsx
+const Component = () => {}
+
+export default Component;
+
+export const a = () => {}
+```
+
+<br>
+
+## 정적 파일 import
+
+- `svg` 파일은 index.ts에서 `ReactComponent`로 한번에 내보낸다.
+
+```tsx
+// index.ts
+export { ReactComponent as KBCardLogo } from './kb.svg';
+
+// import
+import { KBCardLogo } from '../../assets/svg';
+```
+
+- `.jpg, .png`와 같은 일반이미지는 `src` 링크를 `import`해 사용한다.
+
+```tsx
+import baemin from '../../../assets/image/baemin.png';
+```
+
+<br>
+
+## React/JSX style Guide
+
+### **컴포넌트 선언**
+
+- 컴포넌트는 화살표 함수로 선언한다.
+
+```tsx
+const Component = () => {
+	return <div></div>
+}
+
+export default Component;
+```
+
+### 컴포넌트 Props
+
+- 컴포넌트 내부에서 구조 분해 할당을 한다.
+
+```tsx
+const CalendarCalendarCalendar   
+= (props: CalendarProps) = {
+	const { 
+		year, 
+		date, 
+		month, 
+		...rest 
+	} = props;
+}
+```
+
+### **Event Handler**
+
+- 컴포넌트의 `prop`으로 넘기는 이벤트 핸들러는 `on` 접두사를 붙인다.
+- 이벤트를 직접 처리하는 함수는 `handle + 명사 + 동사` 형태로 작명한다.
+
+```tsx
+// BAD
+<Editor
+  title={title}
+  handleChangeTitle={onChangeTitle}
+  height="40vh"
+  editorContentRef={editorContentRef}
+/>
+
+// GOOD
+<Editor
+  title={title}
+  onChangeTitle={onChangeTitle}
+  height="40vh"
+  editorContentRef={editorContentRef}
+/>
+
+// handle + 명사 + 동사
+const handleTitleChange = () => {}
+```
+
+<br>
+
+## 네이밍 컨벤션
+
+### **상수**
+
+- 상수는 `SNAKE_CASE`로 선언한다.
+
+```tsx
+const CONSTANT_NUM = 1;
+```
+
+### **변수**
+
+- 변수는 `camelCase`로 선언한다.
+- `const`를 지향하고, `var`는 절대 사용하지 않는다.
+    - `let`은 값이 변하는 경우에만 사용한다.
+- `boolean` 타입의 변수는 `is` 접두사를 붙인다.
+- 범용적인 약어 여부 관계없이 `camelCase`를 사용한다.
+
+```tsx
+const variableName = 2;
+
+const isClicked = false;
+
+const imageUrl = '';
+```
+
+### **함수**
+
+- 함수는 `camelCase`로 선언한다.
+- `boolean` 타입을 리턴하는 함수는 `is` 접두사를 붙인다.
+- API를 호출하는 함수는 아래의 명명규칙에 따라 접두사를 붙여야 한다.
+
+```tsx
+// GET - "fetch-*"
+const fetchSchedule = () => {}
+
+// POST - "send-*"
+const sendSchedule = () => {}
+
+// PATCH - "modify-*"
+const modifySchedule = () => {}
+
+// DELETE - "delete-*"
+const deleteSchedule = () => {}
+```
+
+### **Props type Naming**
+
+- 컴포넌트의 `Props`는 `interface`로 선언하고 `컴포넌트 명 + Props`로 명명한다.
+
+```jsx
+interface TeamCalendarProps {}
+
+const TeamCalendar = () => {}
+```
+
+### Type Naming
+
+- 타입이름은 `PascalCase`로 선언한다.
+
+```tsx
+type Team = '팀바팀'
+
+interface Calendar = {}
+```
+
+<br>
+
+## CSS
+
+### **크기 단위**
+
+- `%`, `px`만 사용한다.
+- 크기가 `0`인 경우 단위를 붙이지 않는다.
+
+```tsx
+// BAD
+0px
+
+// GOOD
+0
+```
+
+### 속성 선언 순서
+
+- 아래 자료를 참고해 속성을 작성하고, 그룹 별로 개행을 추가한다.
+
+  [CSS 속성 선언 순서 | UXKM](https://uxkm.io/publishing/css/03-cssMiddleclass/10-css_attr_rule#gsc.tab=0)
+
+```jsx
+1. display - 표시(관련속성:visibility)
+2. overflow - 넘침
+3. flex - 흐름(관련속성:clear)
+4. position - 위치(관련속성:top,right,bottom,left,z-index)
+
+5. width & height - 크기
+6. margin & padding(그룹) - 간격
+
+7. border(그룹) - 테두리
+8. background(그룹) - 배경
+
+9. font(그룹) - 폰트(관련속성:colr,letter-spacing,text-align,text-decoration,text-indent,vertical-align,white-space 등)
+
+10. animation - 동작(관련속성:animation,transform,transition,marquee 등)
+
+11. 기타 - 위에 언급되지 않은 나머지 속성들로 폰트의 관련 속성 이후에 선언하며, 기타 속성 내의 선언 순서는 무관함.
+```
+
+```jsx
+- 1, 2, 3, 4
+- 5, 6
+- 7, 8
+- 9
+- 10
+- 11
+```
+
+- `font, border, margin, padding, background` 등의 축약이 가능한 속성은 가능한 한 축약하는 것으로 한다.
+
+[단축 속성 - CSS: Cascading Style Sheets | MDN](https://developer.mozilla.org/ko/docs/Web/CSS/Shorthand_properties)
+
+### 비동기 요청
+
+- 일단은 `fetch`를 사용하고 후에 다시 이야기한다.
+
+<br>
+
+## TypeScript
+
+- `any`를 최대한 지양한다. 필요하다면 `unknown`을 사용한다.
+- 객체일경우 `interface` 를 사용하며, 그렇지 않다면 `type` 을 사용한다.
+- 타입 파일을 import할 때, type을 붙여야한다
+
+```jsx
+import type { SomeThing } from "./some-module.js";
+```
+
+- 조건문 비교 연산 시 참고
+
+```tsx
+if (id === undefined) {
+	return;
+}
+
+if (!id) {
+	return;
+}
+```
+
+## 상수화
+
+- 매직넘버는 최대한 상수화한다.
+- 문자열도 최대한 상수화를 한다.
+- 경로도 상수화를 한다.
+
+```tsx
+const FORM_DESCRIPTION = {
+	placeholder: '이름을 입력해 주세요.',
+}
+
+<input placeholder={FORM_DESCRIPTION.placeholder} />
+```
+
+## Context API vs Recoil vs Redux
+
+- 전역 상태 관리 라이브러리는 일단은 사용하지 않고 후에 다시 이야기한다.
