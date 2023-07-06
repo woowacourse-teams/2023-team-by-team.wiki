@@ -1,6 +1,6 @@
 # 💻 프론트엔드 코드 컨벤션
 
-## 모듈
+## 1. 모듈
 
 - 컴포넌트의 경우 `export default`를 수행한다.
 - 이외에는 선언과 동시에 `export` 한다.
@@ -15,7 +15,7 @@ export const a = () => {}
 
 <br>
 
-## 정적 파일 import
+## 2. 정적 파일 import
 
 - `svg` 파일은 index.ts에서 `ReactComponent`로 한번에 내보낸다.
 
@@ -35,7 +35,7 @@ import baemin from '../../../assets/image/baemin.png';
 
 <br>
 
-## React/JSX style Guide
+## 3. React/JSX style Guide
 
 ### **컴포넌트 선언**
 
@@ -93,7 +93,7 @@ const handleTitleChange = () => {}
 
 <br>
 
-## 네이밍 컨벤션
+## 4. 네이밍 컨벤션
 
 ### **상수**
 
@@ -161,7 +161,7 @@ interface Calendar = {}
 
 <br>
 
-## CSS
+## 5. CSS
 
 ### **크기 단위**
 
@@ -220,7 +220,7 @@ interface Calendar = {}
 
 <br>
 
-## TypeScript
+## 6. TypeScript
 
 - `any`를 최대한 지양한다. 필요하다면 `unknown`을 사용한다.
 - 객체일경우 `interface` 를 사용하며, 그렇지 않다면 `type` 을 사용한다.
@@ -242,7 +242,7 @@ if (!id) {
 }
 ```
 
-## 상수화
+## 7. 상수화
 
 - 매직넘버는 최대한 상수화한다.
 - 문자열도 최대한 상수화를 한다.
@@ -256,6 +256,6 @@ const FORM_DESCRIPTION = {
 <input placeholder={FORM_DESCRIPTION.placeholder} />
 ```
 
-## Context API vs Recoil vs Redux
+## 8. Context API vs Recoil vs Redux
 
 - 전역 상태 관리 라이브러리는 일단은 사용하지 않고 후에 다시 이야기한다.
