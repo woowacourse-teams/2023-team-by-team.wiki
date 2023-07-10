@@ -32,10 +32,14 @@ import { KBCardLogo } from '../../assets/svg';
 ```tsx
 import baemin from '../../../assets/image/baemin.png';
 ```
+## 3. 스타일 파일 import
 
+```jsx
+import * as S from './Text.styled'
+```
 <br>
 
-## 3. React/JSX style Guide
+## 4. React/JSX style Guide
 
 ### **컴포넌트 선언**
 
@@ -93,7 +97,7 @@ const handleTitleChange = () => {}
 
 <br>
 
-## 4. 네이밍 컨벤션
+## 5. 네이밍 컨벤션
 
 ### **상수**
 
@@ -161,7 +165,7 @@ interface Calendar = {}
 
 <br>
 
-## 5. CSS
+## 6. CSS
 
 ### **크기 단위**
 
@@ -220,7 +224,7 @@ interface Calendar = {}
 
 <br>
 
-## 6. TypeScript
+## 7. TypeScript
 
 - `any`를 최대한 지양한다. 필요하다면 `unknown`을 사용한다.
 - 객체일경우 `interface` 를 사용하며, 그렇지 않다면 `type` 을 사용한다.
@@ -242,7 +246,7 @@ if (!id) {
 }
 ```
 
-## 7. 상수화
+## 8. 상수화
 
 - 매직넘버는 최대한 상수화한다.
 - 문자열도 최대한 상수화를 한다.
@@ -256,6 +260,21 @@ const FORM_DESCRIPTION = {
 <input placeholder={FORM_DESCRIPTION.placeholder} />
 ```
 
-## 8. Context API vs Recoil vs Redux
+## 9. Context API vs Recoil vs Redux
 
 - 전역 상태 관리 라이브러리는 일단은 사용하지 않고 후에 다시 이야기한다.
+
+## 10. 디렉터리 구조
+
+- 타입은 `src/types` 하위에 연관되는 것 끼리 묶어서 위치한다.
+- 컴포넌트는 `src/components` 하위에 위치한다.
+    - 공통 컴포넌트는  `src/components/common` 하위에 해당 컴포넌트로 된 폴더를 생성하여 위치한다.
+    - 하나의 컴포넌트는 컴포넌트, 스타일, 스토리북 파일을 모두 가지고 있어야한다.
+        
+        `ex) src/components/common/Text/`
+        
+        ```jsx
+        Text.tsx
+        Text.styled.ts 
+        Text.stories.tsx
+        ```
