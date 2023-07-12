@@ -102,7 +102,7 @@
        성하
       </a>
      <td align="center">
-      <a href="https://github.com/suyoungj" target="_blank">
+      <a href="https://github.com/SproutMJ" target="_blank">
        엔델
       </a>
   </tr>
