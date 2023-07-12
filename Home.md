@@ -88,7 +88,7 @@
   </tr>
   <tr>
     <td align="center">
-      <a href="https://github.com/uk960214" target="_blank">
+      <a href="https://github.com/pilyang" target="_blank">
         필립
       </a>
     </td>
