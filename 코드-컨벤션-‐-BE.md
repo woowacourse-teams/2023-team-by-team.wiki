@@ -12,6 +12,17 @@
 - 클래스 선언부와 필드 사이에 줄바꿈을 한다.
 - 모든 파일 마지막에는 공백라인 1줄 추가한다.
 - 패키지명은 단수로 작성한다.
+- 파라미터의 코드 줄바꿈은 120자 (인텔리제이 가이드라인)이 넘어갈 때 하나씩 줄바꿈한다.
+```java
+ public Member(
+            final Name name,
+            final Email email,
+            final ProfileImageUrl profileImageUrl,
+            final List<MemberTeamPlace> memberTeamPlaces
+    ) {
+        ...
+    }
+```
 
 <br>
 
