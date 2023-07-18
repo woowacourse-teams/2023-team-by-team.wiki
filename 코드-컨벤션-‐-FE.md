@@ -142,7 +142,19 @@ const modifySchedule = () => {}
 // DELETE - "delete-*"
 const deleteSchedule = () => {}
 ```
+### CSS Props Naming
 
+- css props로 보낼 스타일은 스타일 파일에 따로 정의 후 import 하여 사용한다.
+- css prop의 이름은 소문자로 시작 해야하고 범용적인 이름은 금지한다.
+- css prop은 스타일 파일의 가장 하단에 위치시킨다
+
+```jsx
+const button = css``; //bad
+const closeButton = css``; //good
+
+<Button css={{display:flex}} /> //bad
+<Button css={S.closeButton} /> //good
+```
 ### **Props type Naming**
 
 - 컴포넌트의 `Props`는 `interface`로 선언하고 `컴포넌트 명 + Props`로 명명한다.
