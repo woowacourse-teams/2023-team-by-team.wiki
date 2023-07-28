@@ -1,6 +1,6 @@
-# 💻 프론트엔드 코드 컨벤션
+# 프론트엔드 코드 컨벤션
 
-## 1. 모듈
+## 모듈
 
 - 컴포넌트의 경우 `export default`를 수행한다.
 - 이외에는 선언과 동시에 `export` 한다.
@@ -13,9 +13,26 @@ export default Component;
 export const a = () => {}
 ```
 
-<br>
+### type import/export
 
-## 2. 정적 파일 import
+- Type-Only import를 사용한다.
+
+```tsx
+import type { Rulu, Youth } from './types';
+```
+
+- export의 경우, 각 타입마다 `export` 를 사용한다.
+
+```tsx
+export interface Rulu {
+  a: string;
+  b: number;
+}
+
+export type Youth = 'a' | 'b';
+```
+
+### 정적 파일 import
 
 - `svg` 파일은 index.ts에서 `ReactComponent`로 한번에 내보낸다.
 
@@ -32,14 +49,14 @@ import { KBCardLogo } from '../../assets/svg';
 ```tsx
 import baemin from '../../../assets/image/baemin.png';
 ```
-## 3. 스타일 파일 import
+
+### 스타일 파일 import
 
 ```jsx
 import * as S from './Text.styled'
 ```
-<br>
 
-## 4. React/JSX style Guide
+## React/JSX style Guide
 
 ### **컴포넌트 선언**
 
@@ -69,10 +86,42 @@ const CalendarCalendarCalendar
 }
 ```
 
+### Component with Children / Component without Children
+
+- Component with Children의 경우 `PropsWithChildren`을 사용하고, react에서 import한다.
+
+```jsx
+import type { PropsWithChildren } from 'react';
+
+const Button = (props: PropsWithChildren<ButtonProps>) => {
+  const { children, size, type = 'submit', variant, ...rest } = props;
+	/* ... */
+};
+```
+
+- Component without Children의 경우 반환 타입을 별도로 명시하지 않는다.
+
+```tsx
+const Calendar = () => { /* ... */ }
+```
+
+### Event
+
+- Event Handler에 타입을 명시하고, react에서 import하는 방식을 사용한다.
+
+```tsx
+import type { ChangeEventHandler, FormEventHandler } from 'react';
+
+const handleChange: ChangeEventHandler<HTMLInputElement> = (e) => { /* ... */ }
+
+const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => { /* ... */ }
+```
+
 ### **Event Handler**
 
 - 컴포넌트의 `prop`으로 넘기는 이벤트 핸들러는 `on` 접두사를 붙인다.
 - 이벤트를 직접 처리하는 함수는 `handle + 명사 + 동사` 형태로 작명한다.
+- 같은 파일이면 handle 내려주는거면 on
 
 ```tsx
 // BAD
@@ -86,7 +135,7 @@ const CalendarCalendarCalendar
 // GOOD
 <Editor
   title={title}
-  onChangeTitle={onChangeTitle}
+  onChangeTitle={handleChangeTitle}
   height="40vh"
   editorContentRef={editorContentRef}
 />
@@ -95,9 +144,39 @@ const CalendarCalendarCalendar
 const handleTitleChange = () => {}
 ```
 
-<br>
+## Hooks
 
-## 5. 네이밍 컨벤션
+### 기본 훅
+
+- 원시 타입의 경우 타입 추론을 활용한다.
+
+```tsx
+const [count, setCount] = useState(0);
+```
+
+- 커스텀 타입의 경우 타입과 초기값을 명시하여야 한다
+
+```tsx
+const [schedule, setSchedule] = useState<Schedule>({
+  title: '',
+  startDateTime: '2023-07-20T00:00',
+  endDateTime: '2023-07-20T00:00',
+});
+```
+
+### Ref
+
+```tsx
+// MutableRefObject의 경우 초기값을 지정하지 않는다.
+const timerId = useRef<ReturnType<typeof setTimeout>>();
+
+// RefObject의 경우 초기값을 null로 지정한다.
+const ref = useRef<HTMLUListElement>(null);
+```
+
+---
+
+## 네이밍 컨벤션
 
 ### **상수**
 
@@ -142,6 +221,7 @@ const modifySchedule = () => {}
 // DELETE - "delete-*"
 const deleteSchedule = () => {}
 ```
+
 ### CSS Props Naming
 
 - css props로 보낼 스타일은 스타일 파일에 따로 정의 후 import 하여 사용한다.
@@ -155,6 +235,7 @@ const closeButton = css``; //good
 <Button css={{display:flex}} /> //bad
 <Button css={S.closeButton} /> //good
 ```
+
 ### **Props type Naming**
 
 - 컴포넌트의 `Props`는 `interface`로 선언하고 `컴포넌트 명 + Props`로 명명한다.
@@ -175,9 +256,7 @@ type Team = '팀바팀'
 interface Calendar = {}
 ```
 
-<br>
-
-## 6. CSS
+## CSS
 
 ### **크기 단위**
 
@@ -196,7 +275,7 @@ interface Calendar = {}
 
 - 아래 자료를 참고해 속성을 작성하고, 그룹 별로 개행을 추가한다.
 
-  [CSS 속성 선언 순서 | UXKM](https://uxkm.io/publishing/css/03-cssMiddleclass/10-css_attr_rule#gsc.tab=0)
+[[CSS 속성 선언 순서 | UXKM](https://uxkm.io/publishing/css/03-cssMiddleclass/10-css_attr_rule#gsc.tab=0)](https://uxkm.io/publishing/css/03-cssMiddleclass/10-css_attr_rule#gsc.tab=0)
 
 ```jsx
 1. display - 표시(관련속성:visibility)
@@ -228,15 +307,13 @@ interface Calendar = {}
 
 - `font, border, margin, padding, background` 등의 축약이 가능한 속성은 가능한 한 축약하는 것으로 한다.
 
-[단축 속성 - CSS: Cascading Style Sheets | MDN](https://developer.mozilla.org/ko/docs/Web/CSS/Shorthand_properties)
+[[단축 속성 - CSS: Cascading Style Sheets | MDN](https://developer.mozilla.org/ko/docs/Web/CSS/Shorthand_properties)](https://developer.mozilla.org/ko/docs/Web/CSS/Shorthand_properties)
 
 ### 비동기 요청
 
 - 일단은 `fetch`를 사용하고 후에 다시 이야기한다.
 
-<br>
-
-## 7. TypeScript
+## TypeScript
 
 - `any`를 최대한 지양한다. 필요하다면 `unknown`을 사용한다.
 - 객체일경우 `interface` 를 사용하며, 그렇지 않다면 `type` 을 사용한다.
@@ -258,7 +335,7 @@ if (!id) {
 }
 ```
 
-## 8. 상수화
+## 상수화
 
 - 매직넘버는 최대한 상수화한다.
 - 문자열도 최대한 상수화를 한다.
@@ -272,11 +349,11 @@ const FORM_DESCRIPTION = {
 <input placeholder={FORM_DESCRIPTION.placeholder} />
 ```
 
-## 9. Context API vs Recoil vs Redux
+## Context API vs Recoil vs Redux
 
 - 전역 상태 관리 라이브러리는 일단은 사용하지 않고 후에 다시 이야기한다.
 
-## 10. 디렉터리 구조
+## 디렉터리 구조
 
 - 타입은 `src/types` 하위에 연관되는 것 끼리 묶어서 위치한다.
 - 컴포넌트는 `src/components` 하위에 위치한다.
@@ -290,3 +367,4 @@ const FORM_DESCRIPTION = {
         Text.styled.ts 
         Text.stories.tsx
         ```
+        
