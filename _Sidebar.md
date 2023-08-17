@@ -16,6 +16,6 @@
 
 
 # 🕹️ 팀 기술 스택
-* [BE 기술 스택 선택 이유 정리]()
+* [BE 기술 스택 선택 이유 정리](https://github.com/woowacourse-teams/2023-team-by-team/wiki/BE-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EC%84%A0%ED%83%9D-%EC%9D%B4%EC%9C%A0)
 * [사용한 기술 스택]()
 
