@@ -93,12 +93,12 @@
       </a>
     </td>
      <td align="center">
-      <a href="https://github.com/wzrabbit" target="_blank">
+      <a href="https://github.com/the9kim" target="_blank">
        로이
       </a>
     </td> 
      <td align="center">
-      <a href="https://github.com/sh111-coder" target="_blank">
+      <a href="https://github.com/sh111-coder" target="_blank">
        성하
       </a>
      <td align="center">
